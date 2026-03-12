@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Deposit Money{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <div class="text-center mb-8">
+            <i data-feather="arrow-down" class="h-16 w-16 text-green-600 mx-auto"></i>
+            <h2 class="text-3xl font-bold text-gray-800 mt-4">Deposit Money</h2>
+            <p class="text-gray-600">Add funds to your account</p>
+        </div>
+
+        <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+            <p class="text-sm text-gray-600">Current Balance</p>
+            <p class="text-2xl font-bold text-blue-600">${{ "%.2f"|format(current_user.account.balance) }}</p>
+        </div>
+
+        <form method="POST" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Amount to Deposit</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-500">$</span>
+                    <input type="number" name="amount" step="0.01" min="0.01" required 
+                           class="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                           placeholder="0.00">
+                </div>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200">
+                Deposit Money
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="{{ url_for('dashboard') }}" class="text-gray-600 hover:text-gray-800">
+                <i data-feather="arrow-left" class="h-4 w-4 inline"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

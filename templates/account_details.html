@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Account Details{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="text-center mb-6">
+            <i data-feather="user" class="h-16 w-16 text-blue-600 mx-auto"></i>
+            <h2 class="text-2xl font-bold text-gray-800 mt-4">Account Details</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <div>
+                    <p class="text-sm text-gray-600">Full Name</p>
+                    <p class="font-semibold">{{ user.full_name }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Username</p>
+                    <p class="font-semibold">{{ user.username }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Email</p>
+                    <p class="font-semibold">{{ user.email }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Phone</p>
+                    <p class="font-semibold">{{ user.phone }}</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <p class="text-sm text-gray-600">Account Number</p>
+                    <p class="font-semibold font-mono">{{ account.account_number }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Account Type</p>
+                    <p class="font-semibold">{{ account.account_type }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Current Balance</p>
+                    <p class="font-semibold text-green-600">${{ "%.2f"|format(account.balance) }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">Currency</p>
+                    <p class="font-semibold">{{ account.currency }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t">
+            <div>
+                <p class="text-sm text-gray-600">Address</p>
+                <p class="font-semibold">{{ user.address or 'Not provided' }}</p>
+            </div>
+            <div class="mt-4">
+                <p class="text-sm text-gray-600">Member Since</p>
+                <p class="font-semibold">{{ user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="{{ url_for('dashboard') }}" class="text-gray-600 hover:text-gray-800">
+                <i data-feather="arrow-left" class="h-4 w-4 inline"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction History{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Transaction History</h2>
+        <div class="flex items-center space-x-2">
+            <i data-feather="list" class="h-6 w-6 text-gray-500"></i>
+            <span class="text-gray-600">All Transactions</span>
+        </div>
+    </div>
+
+    {% if transactions %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Transaction ID</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for transaction in transactions %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ transaction.timestamp.strftime('%Y-%m-%d %H:%M') }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">
+                                {{ transaction.transaction_id }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                {% if transaction.sender_id == current_user.id %}
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                        Sent
+                                    </span>
+                                {% else %}
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        Received
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ transaction.description or '-' }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold {% if transaction.sender_id == current_user.id %}text-red-600{% else %}text-green-600{% endif %}">
+                                {% if transaction.sender_id == current_user.id %}-{% else %}+{% endif %}
+                                ${{ "%.2f"|format(transaction.amount) }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    {{ transaction.status }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-12">
+            <i data-feather="inbox" class="h-16 w-16 text-gray-400 mx-auto"></i>
+            <p class="mt-4 text-gray-500">No transactions yet</p>
+            <a href="{{ url_for('deposit') }}" class="mt-4 inline-block text-blue-600 hover:text-blue-800">
+                Make your first deposit
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="mt-6 text-center">
+        <a href="{{ url_for('dashboard') }}" class="text-gray-600 hover:text-gray-800">
+            <i data-feather="arrow-left" class="h-4 w-4 inline"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
